@@ -1,23 +1,26 @@
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 Michaels user stories:
-
+User story 1)
 - As a student who is searching for internships/opportunities, I'd like student opportunities to be visible in the application so I can stay up to date on available jobs in my area and apply quickly.
- occasional- As a student who arrives very late/misses lectures, I'd like to be able to set a reminder on my phone for lectures through the application so that I could arrive to lectures on time.
+ occasional
 
+User story 2)
+- As a student who arrives very late/misses lectures, I'd like to be able to set a reminder on my phone for lectures through the application so that I could arrive to lectures on time.
 
+User story 3)
 - As a student who regularly runs out of mobile data, I'd want to be able to view my timetable without wifi so I can always see when my lectures are.
 Acceptance criteria:
 * Given Michael has no internet connection, when he opens his timetable, then the application shows the latest saved timetable along with the message “Offline viewing - last saved at [time]”
 * Given Michael has an internet connection, when he opens his timetable, then the application would fetch the data from the UoL server along with a small note at the top “Connected - synced”
 
 
-
+User story 4)
 - As a student who occasionally enters the wrong room, I want to be notified when I check in to the wrong room so that I can realise my mistake early and still get to the correct room on time. 
 Acceptance criteria:
 * Given Michael enters the right room, when he checks in, then the app does not alert and the check in proceeds as usual. 
 * Given Michael has no lectures for x day, when he checks in, then the app reminds him “friendly reminder: you have no lecture scheduled at this time”
 * Given Michael enters the wrong room, when he checks in, then app alerts him with a message "It seems you may be in the wrong room, you have a lecture in room XYZ, you're currently in room ABC" 
-
-
 
 
 
@@ -99,3 +102,19 @@ As a student who receives a lot of non-important emails, I want my timetable cha
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+Ahmads user stories:
+
+User story 1)
+As a mature student with a very busy schedule, I want the upcoming lecture and its location to be displayed on a widget as soon as I open the app so that I can immediately know where to head to next at a glance
+
+User story 2)
+As a student, I want the app to open quickly without having to constantly sign in again or use 3rd party apps to authenticate as it can sometimes take too long, particularly if technical problems arise (which is common) so that I can save time and not have frequent interruptions.
+
+User story 3)
+As a student who pays rent through the uni app, I want the entire process to be done entirely inside the application and not to be redirected to a separate website/app so that I may complete all my payments on one page rather than having to navigate multiple redirects.
+
+User 4)
+As a student who occasionally forgets what week we’re, I want the week number to be displayed on a widget as soon as I open the app so that I can always know what week we are in and stay up to date on coursework.
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
