@@ -62,32 +62,40 @@ Given a gap exists, when I view it, then its start time, end time and length are
 Given my timetable changes, when I reopen the app, then the gaps update to match.
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-Saleh’s User Stories
-
-User Story 1: 
-As a student who opens the app many times a day, I want to log in once so that I don’t waste any time of my break re-entering the log in details. 
-	Acceptance Criteria: 
--	Given I have logged in on my iPhone, when I reopen the app later in the day, then I go straight to the home screen without being asked to log in again.
--	Given I open the app seven days in a row, when I reach the last day, then I must have been asked to log in only once across those seven days. 
--	Given I have chosen to log out, when I reopen the app, then I am asked to log in before I can see my timetable.  
-User Story 2:
-As a student who gets lost when finding lectures rooms, I want to see my next lecture’s location on a map so that I can arrive on time without getting lost. 
-	Acceptance Criteria: 
--	Given I have a lecture in the next hour, when I open the app, then the home screen shows the lecture’s room and building. 
--	Given the home screen shows my next lecture, when I ask for the location, then a campus map opens with the building highlighted in no more than two taps in total. 
--	Given my lecture has no room assigned to it yet, when I ask for the location, then I am told the room is not confirmed yet and no building is highlighted. 
-User Story 3:
-As a student who usually likes to rest right after a two-hour lecture, I want to see a gap between my lectures so that I can plan time to rest before the next lecture. 
-	Acceptance Criteria:
--	Given I have two lectures on the same day, when I want to view the timetable of the day, then the gap between the lectures is shown in minutes. 
--	Given two lectures have no gaps between them, when I view the timetable for the day, then they are marked as back-to-back. 
--	Given I have only one lecture on some days, when I view the timetable for the day, then no gap will be shown. 
-User Story 4: 
-As a student who receives a lot of non-important emails, I want timetable changes and important deadlines shown separately from general announcements so that I don’t miss any important information that is buried amongst the rest.
-	Acceptance Criteria:  
--	Given there are general announcements and important alerts, when I open my notifications, then they appear in two different sections. 
--	Given I am on the home screen, when I go to my important alerts, then I reach them in no more than two taps in total. 
--	Given I have no important alerts, when I open the important alerts section, then it says there aren’t any important alerts and shows no general announcements.
+# Saleh’s User Stories
+ 
+## User Story 1
+ 
+As a student who opens the app many times a day, I want to log in once so that I don’t waste any time of my break re-entering the log in details.
+ 
+**Acceptance Criteria:**
+- Given I have logged in on my iPhone, when I reopen the app later in the day, then I go straight to the home screen without being asked to log in again.
+- Given I open the app seven days in a row, when I reach the last day, then I must have been asked to log in only once across those seven days.
+- Given I have chosen to log out, when I reopen the app, then I am asked to log in before I can see my timetable.
+## User Story 2
+ 
+As a student who gets lost when finding lectures rooms, I want to see my next lecture’s location on a map so that I can arrive on time without ever having to worry about getting lost.
+ 
+**Acceptance Criteria:**
+- Given I have a lecture in an hour, when I open the app, then the home screen will show the lecture’s room and building.
+- Given the home screen shows my next lecture, when I ask for the location, then a campus map will open with the building highlighted.
+- Given my lecture has no room assigned to it yet, when I ask for the location, then I am told the room is not confirmed yet and there won’t be any buildings highlighted.
+## User Story 3
+ 
+As a student who usually likes to rest right after a two-hour lecture, I want to see a gap between my lectures so that I can plan time to rest before the next lecture.
+ 
+**Acceptance Criteria:**
+- Given I have two lectures on the same day, when I want to view the timetable of the day, then the gap between the lectures will be shown in minutes.
+- Given two lectures have no gaps between them, when I view the timetable for the day, then they’ll be marked as a back-to-back lecture.
+- Given I have only one session on some days, when I view the timetable for the day, then no gap will be shown.
+## User Story 4
+ 
+As a student who receives a lot of non-important emails, I want my timetable changes and important deadlines to be shown in a different section from general announcements so that I don’t miss any important information that is buried amongst the rest.
+ 
+**Acceptance Criteria:**
+- Given there are general announcements and important alerts, when I open my notifications, then they appear in two different sections.
+- Given I am on the home screen, when I go to my important alerts, then I reach them in no more than two taps.
+- Given I have no important alerts, when I open the important alerts section, then it says there aren’t any important alerts to show.
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
