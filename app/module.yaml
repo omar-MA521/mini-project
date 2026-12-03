@@ -13,3 +13,6 @@ dependencies:
 
 test-dependencies:
   - $ktor.server.testHost
+  - $libs.kotest.assertions.core
+  - $libs.kotest.framework
+  - $libs.kotest.runner: runtime-only
