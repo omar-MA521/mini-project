@@ -1,0 +1,230 @@
+/* Page and phone frame */
+html {
+  background: #e8e9eb;
+  overflow: hidden;
+}
+
+body {
+  box-sizing: border-box;
+  position: relative;
+  max-width: 450px;
+  height: calc(100vh - 24px);
+  height: calc(100dvh - 24px);
+  margin: 12px auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  border: 8px solid #1c1c1e;
+  border-radius: 44px;
+}
+
+header {
+  flex-shrink: 0;
+  background: #403e41;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* Cards */
+.card {
+  background: white;
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.card h2 {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.5rem;
+}
+
+/* Check-in page */
+.scan-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.scan-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  background: #6f8fa5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.success {
+  border-left: 6px solid #2e7d32;
+  background: #e8f5e9;
+}
+
+.warning {
+  border-left: 6px solid #c62828;
+  background: #ffebee;
+}
+
+/* History list */
+#attended-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-icon {
+  flex-shrink: 0;
+}
+
+.history-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.history-room {
+  font-size: 1.1rem;
+}
+
+.history-time {
+  font-size: 0.9rem;
+}
+
+.history-empty {
+  padding: 1rem;
+}
+
+/* Attendance page */
+.module-row {
+  margin-bottom: 1.2rem;
+}
+
+.module-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.bar {
+  height: 10px;
+  background: #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2e7d32;
+}
+
+.bar-fill.low {
+  background: #c62828;
+}
+
+.module-detail {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+#session-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.session-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.session-item:last-child {
+  border-bottom: none;
+}
+
+.session-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tag {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.tag-attended {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.tag-missed {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  display: flex;
+  flex-shrink: 0;
+  padding: 0 20px 6px;
+  background: white;
+  border-top: 1px solid #ddd;
+}
+
+.bottom-nav a {
+  flex: 1;
+  padding: 1rem 0;
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.bottom-nav a.active {
+  background: #6f8fa5;
+  color: white;
+  font-weight: bold;
+}

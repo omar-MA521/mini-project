@@ -1,0 +1,42 @@
+{% extends "layout.peb" %}
+
+{% block title %}Attendance record{% endblock %}
+{% block heading %}Attendance record{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>By module</h2>
+  {% for m in modules %}
+    <div class="module-row">
+      <div class="module-top">
+        <strong>{{ m.code }} - {{ m.title }}</strong>
+        <span>{{ m.percent }}%</span>
+      </div>
+      <div class="bar">
+        <div class="{{ m.low ? 'bar-fill low' : 'bar-fill' }}" style="width: {{ m.percent }}%"></div>
+      </div>
+      <p class="module-detail">{{ m.attended }} of {{ m.held }} sessions attended</p>
+    </div>
+  {% else %}
+    <p>No finished sessions yet.</p>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Sessions</h2>
+  <ul id="session-list">
+    {% for s in sessions %}
+      <li class="session-item">
+        <div class="session-text">
+          <strong>{{ s.module }} - {{ s.title }}</strong>
+          <span>{{ s.room }}</span>
+          <span>{{ s.date }}  {{ s.time }}</span>
+        </div>
+        <span class="{{ s.attended ? 'tag tag-attended' : 'tag tag-missed' }}">{{ s.attended ? 'Attended' : 'Missed' }}</span>
+      </li>
+    {% else %}
+      <li class="history-empty">No finished sessions yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

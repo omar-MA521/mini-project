@@ -1,0 +1,10 @@
+<section class="card">
+  <h2>Next lecture:</h2>
+  {% if nextLecture %}
+    <p>{{ nextLecture.module }} - {{ nextLecture.title }}</p>
+    <p>{{ nextLecture.when }}</p>
+    <p>{{ nextLecture.room }}</p>
+  {% else %}
+    <p>No upcoming lectures</p>
+  {% endif %}
+</section>
