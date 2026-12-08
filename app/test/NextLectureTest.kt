@@ -14,7 +14,7 @@ class NextLectureTest : FreeSpec({
         val comp2870 = Lecture("COMP2870", LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11,0), "Chemistry LT A (2.15)")
         val comp2860 = Lecture("COMP2860", LocalDate.of(2026, 12, 10), LocalTime.of(11, 0), LocalTime.of(13,0), "EC Stoner (8.06)")
 
-        //making the list backwards/unordered, ensures that the program is sorting the
+        //making the list backwards/unordered, ensures that the program is ordering the lectures by time correctly
         val lectures = listOf(comp2850, comp2860, comp2870)
 
         //fixed "now" time
@@ -24,13 +24,12 @@ class NextLectureTest : FreeSpec({
 
 
     }
-// ensures that the widget is correctly cycling through lectures (displays
-    "skips a already started lecture" {   //
+// ensures that the widget is correctly cycling through lectures
+    "skips a already started lecture" {
         val comp2850 = Lecture("COMP2850", LocalDate.of(2026, 12, 11), LocalTime.of(9, 0), LocalTime.of(11,0), "Chemistry LT A (2.15)")
         val comp2870 = Lecture("COMP2870", LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11,0), "Chemistry LT A (2.15)")
         val comp2860 = Lecture("COMP2860", LocalDate.of(2026, 12, 10), LocalTime.of(11, 0), LocalTime.of(13,0), "EC Stoner (8.06)")
 
-        //making the list backwards/unordered, ensures that the program is sorting the
         val lectures = listOf(comp2850, comp2860, comp2870)
 
             //fixed "now" time
@@ -42,12 +41,12 @@ class NextLectureTest : FreeSpec({
         }
 
     //ensures that the widget returns null when there are no lectures left
-    "returns null when no lectures are left" {   //
+    "returns null when no lectures are left" {
         val comp2850 = Lecture("COMP2850", LocalDate.of(2026, 12, 11), LocalTime.of(9, 0), LocalTime.of(11,0), "Chemistry LT A (2.15)")
         val comp2870 = Lecture("COMP2870", LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(11,0), "Chemistry LT A (2.15)")
         val comp2860 = Lecture("COMP2860", LocalDate.of(2026, 12, 10), LocalTime.of(11, 0), LocalTime.of(13,0), "EC Stoner (8.06)")
 
-        //making the list backwards/unordered, ensures that the program is sorting the
+
         val lectures = listOf(comp2850, comp2860, comp2870)
 
         //fixed "now" time

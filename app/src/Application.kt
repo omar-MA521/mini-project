@@ -1,11 +1,11 @@
-package org.jetbrains.amper.ktor
+    package org.jetbrains.amper.ktor
 
-import io.ktor.server.application.*
+    import io.ktor.server.application.*
 
-fun main(args: Array<String>) {
-    io.ktor.server.netty.EngineMain.main(args)
-}
+    fun main(args: Array<String>) {
+        io.ktor.server.netty.EngineMain.main(args)
+    }
 
-fun Application.module() {
-    configureRouting()
-}
+    fun Application.module() {
+        configureRouting()
+    }
