@@ -19,15 +19,37 @@ fun loadRooms(path: String): Map<String, String> =
         parts[0].trim() to parts[1].trim()
     }
 
-// The lecture that is open for check-in right now (15 minutes before it starts until it ends)
-fun openLecture(lectures: List<Lecture>, now: LocalDateTime): Lecture? {
+// A lecture is open for check-in from 15 minutes before it starts until it ends
+private fun isOpen(lecture: Lecture, now: LocalDateTime): Boolean {
     val time = now.toLocalTime()
-    return lectures.firstOrNull {
-        it.date == now.toLocalDate() &&
-            !time.isBefore(it.start.minusMinutes(15)) &&
-            time.isBefore(it.end)
-    }
+    return lecture.date == now.toLocalDate() &&
+        !time.isBefore(lecture.start.minusMinutes(15)) &&
+        time.isBefore(lecture.end)
 }
+
+fun openLecture(lectures: List<Lecture>, now: LocalDateTime): Lecture? =
+    lectures.firstOrNull { isOpen(it, now) }
+
+// The lecture a scan belongs to: the one on now, otherwise the next one coming up
+fun lectureToCheck(lectures: List<Lecture>, now: LocalDateTime, module: String? = null): Lecture? {
+    val candidates = lectures.filter { module == null || it.module.equals(module, true) }
+    return candidates.firstOrNull { isOpen(it, now) }
+        ?: candidates
+            .filter { LocalDateTime.of(it.date, it.start).isAfter(now) }
+            .minByOrNull { LocalDateTime.of(it.date, it.start) }
+}
+
+// Reads a room out of a scanned code: a room code (RM-CHEM), a room name, or a link holding either
+fun resolveRoom(scanned: String, rooms: Map<String, String>): String? {
+    val value = scanned.trim()
+    val key = value.substringAfterLast("/").substringBefore("?").substringBefore("&").trim()
+    return rooms.entries.firstOrNull { (code, name) ->
+        code.equals(value, true) || name.equals(value, true) ||
+            code.equals(key, true) || name.equals(key, true)
+    }?.value
+}
+
+private val MODULE_IN_CODE = Regex("COMP\\d{4}", RegexOption.IGNORE_CASE)
 
 fun checkRoom(
     code: String,
@@ -36,28 +58,45 @@ fun checkRoom(
     now: LocalDateTime,
     checkInsPath: String
 ): CheckResult {
-    val scanned = rooms[code.trim()]
-        ?: return CheckResult(CheckStatus.INVALID_QR, "This QR code is not recognised.")
+    val scannedText = code.trim()
+    val module = MODULE_IN_CODE.find(scannedText)?.value?.uppercase()
+    val scannedRoom = resolveRoom(scannedText, rooms)
 
-    val lecture = openLecture(lectures, now) ?: return CheckResult(
-        CheckStatus.NO_LECTURE,
-        "You have no lecture right now.",
-        scannedRoom = scanned
-    )
+    if (module == null && scannedRoom == null) {
+        return CheckResult(CheckStatus.INVALID_QR, "This QR code is not recognised.")
+    }
 
-    return if (lecture.location.equals(scanned, ignoreCase = true)) {
+    val lecture = lectureToCheck(lectures, now, module)
+        ?: return CheckResult(
+            CheckStatus.NO_LECTURE,
+            "There is no lecture to check in for yet.",
+            scannedRoom = scannedRoom
+        )
+
+    // a QR code that names the module already identifies the session
+    if (module != null) {
+        val alreadyIn = (lecture.module to lecture.date.toString()) in loadCheckIns(checkInsPath)
+        if (!alreadyIn) saveCheckIn(checkInsPath, checkInRow(lecture, now))
+        return CheckResult(
+            CheckStatus.CORRECT,
+            "Checked in for ${lecture.module} at ${lecture.location}.",
+            lecture.location, lecture.location, lecture.module
+        )
+    }
+
+    return if (lecture.location.equals(scannedRoom, ignoreCase = true)) {
         val alreadyIn = (lecture.module to lecture.date.toString()) in loadCheckIns(checkInsPath)
         if (!alreadyIn) saveCheckIn(checkInsPath, checkInRow(lecture, now))
         CheckResult(
             CheckStatus.CORRECT,
             "You are in the right room. Attendance recorded.",
-            scanned, lecture.location, lecture.module
+            scannedRoom, lecture.location, lecture.module
         )
     } else {
         CheckResult(
             CheckStatus.WRONG_ROOM,
-            "Wrong room! ${lecture.module} is in ${lecture.location}, but you scanned $scanned.",
-            scanned, lecture.location, lecture.module
+            "Wrong room! ${lecture.module} is in ${lecture.location}, but you scanned $scannedRoom.",
+            scannedRoom, lecture.location, lecture.module
         )
     }
 }
