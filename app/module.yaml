@@ -9,6 +9,7 @@ dependencies:
   - $ktor.server.core
   - $ktor.server.netty
   - $ktor.server.config.yaml
+  - $ktor.server.pebble
   - ch.qos.logback:logback-classic:1.5.38
 
 test-dependencies:
