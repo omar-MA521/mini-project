@@ -19,6 +19,16 @@ fun loadRooms(path: String): Map<String, String> =
         parts[0].trim() to parts[1].trim()
     }
 
+// The lecture that is open for check-in right now (15 minutes before it starts until it ends)
+fun openLecture(lectures: List<Lecture>, now: LocalDateTime): Lecture? {
+    val time = now.toLocalTime()
+    return lectures.firstOrNull {
+        it.date == now.toLocalDate() &&
+            !time.isBefore(it.start.minusMinutes(15)) &&
+            time.isBefore(it.end)
+    }
+}
+
 fun checkRoom(
     code: String,
     rooms: Map<String, String>,
@@ -29,12 +39,7 @@ fun checkRoom(
     val scanned = rooms[code.trim()]
         ?: return CheckResult(CheckStatus.INVALID_QR, "This QR code is not recognised.")
 
-    val time = now.toLocalTime()
-    val lecture = lectures.firstOrNull {
-        it.date == now.toLocalDate() &&
-            !time.isBefore(it.start.minusMinutes(15)) &&
-            time.isBefore(it.end)
-    } ?: return CheckResult(
+    val lecture = openLecture(lectures, now) ?: return CheckResult(
         CheckStatus.NO_LECTURE,
         "You have no lecture right now.",
         scannedRoom = scanned
