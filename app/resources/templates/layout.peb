@@ -19,6 +19,7 @@
     <a href="/" class="{{ active == 'home' ? 'active' : '' }}">Home</a>
     <a href="/checkin" class="{{ active == 'checkin' ? 'active' : '' }}">Check in</a>
     <a href="/attendance" class="{{ active == 'attendance' ? 'active' : '' }}">Attendance</a>
+    <a href="/web-check-in" class="{{ active == 'webcheckin' ? 'active' : '' }}">Web Check-in</a>
   </nav>
 </body>
 </html>

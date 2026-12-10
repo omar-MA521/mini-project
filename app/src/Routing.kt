@@ -19,6 +19,20 @@ private fun ApplicationCall.currentTime(): LocalDateTime =
     request.queryParameters["now"]?.let { LocalDateTime.parse(it) }
         ?: LocalDateTime.now(ZoneId.of("Europe/London"))
 
+private fun ApplicationCall.webCheckInModel(message: String? = null, ok: Boolean = false): Map<String, Any> {
+    val lectures = checkableLectures(loadLectures(TIMETABLE), currentTime())
+    return buildMap {
+        put("active", "webcheckin")
+        put("lectures", lectures)
+        put("reasons", WEB_CHECK_IN_REASONS)
+        put("hasLectures", lectures.isNotEmpty())
+        if (message != null) {
+            put("message", message)
+            put("ok", ok)
+        }
+    }
+}
+
 private suspend fun ApplicationCall.respondCheckIn(code: String?) {
     val result = if (code.isNullOrBlank()) null else toView(
         checkRoom(code, loadRooms(ROOMS), loadLectures(TIMETABLE), currentTime(), CHECKINS)
@@ -56,6 +70,25 @@ fun Application.configureRouting() {
                 "sessions" to sessions
             )
             call.respond(PebbleContent("attendance.peb", model))
+        }
+
+        get("/web-check-in") {
+            call.respond(PebbleContent("webcheckin.peb", call.webCheckInModel()))
+        }
+
+        post("/web-check-in") {
+            val params = call.receiveParameters()
+            val lecture = webCheckInLecture(loadLectures(TIMETABLE), params["lecture"], call.currentTime())
+            val reason = params["reason"].orEmpty()
+            val details = params["details"].orEmpty()
+            val (message, ok) = when {
+                lecture == null -> "Choose one of today's lectures." to false
+                reason.isBlank() -> "Choose a reason for your web check-in." to false
+                saveWebCheckIn(CHECKINS, lecture, reason, details, call.currentTime()) ->
+                    "Checked in for ${lecture.module} - ${lecture.location}." to true
+                else -> "You are already checked in for ${lecture.module}." to false
+            }
+            call.respond(PebbleContent("webcheckin.peb", call.webCheckInModel(message, ok)))
         }
 
         // Page + QR links: /checkin?code=RM-CHEM

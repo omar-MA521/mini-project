@@ -59,6 +59,23 @@ main {
   font-size: 1rem;
 }
 
+.scan-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+}
+
+.hint {
+  margin-top: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
 .scan-btn {
   width: 100%;
   padding: 1rem;

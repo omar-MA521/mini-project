@@ -1,0 +1,40 @@
+{% extends "layout.peb" %}
+
+{% block title %}Web Check-in{% endblock %}
+{% block heading %}Web Check-in{% endblock %}
+
+{% block content %}
+<section class="card">
+  <p class="hint">Use this when you cannot scan the QR code in the room.</p>
+
+  {% if message %}
+    <div id="result" class="{{ ok ? 'success' : 'warning' }}">
+      <p>{{ message }}</p>
+    </div>
+  {% endif %}
+
+  {% if hasLectures %}
+    <form class="scan-form" method="post" action="/web-check-in">
+      <select name="lecture" required>
+        <option value="">Select today's lecture...</option>
+        {% for l in lectures %}
+          <option value="{{ l.module }}|{{ l.date }}|{{ l.start }}">{{ l.module }} - {{ l.location }} ({{ l.date }} {{ l.start }})</option>
+        {% endfor %}
+      </select>
+
+      <select name="reason" required>
+        <option value="">Select a reason...</option>
+        {% for r in reasons %}
+          <option value="{{ r }}">{{ r }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="text" name="details" placeholder="Details (only if you chose Other)">
+
+      <button type="submit" class="scan-btn">Submit check-in</button>
+    </form>
+  {% else %}
+    <p>No lecture is on today, so there is nothing to check in for.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,7 +1,7 @@
 {% extends "layout.peb" %}
 
 {% block title %}Home{% endblock %}
-{% block heading %}My Attendance{% endblock %}
+{% block heading %}Lectures{% endblock %}
 
 {% block content %}
   {% include "nextlecture.peb" %}

@@ -1,4 +1,4 @@
-module,date,start,location,checkedInAt
+module,date,start,location,checkedInAt,reason
 COMP2870,2026-11-26,09:00,Chemistry LT A (2.15),2026-11-26T09:02:10
 COMP2860,2026-11-26,11:00,EC Stoner (8.06),2026-11-26T11:01:45
 COMP2850,2026-11-27,09:00,Chemistry LT A (2.15),2026-11-27T09:03:20
