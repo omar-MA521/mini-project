@@ -61,7 +61,7 @@ private suspend fun ApplicationCall.respondCheckIn(code: String?) {
     val result = if (code.isNullOrBlank()) null else toView(
         checkRoom(code, loadRooms(ROOMS), loadLectures(TIMETABLE), currentTime(), CHECKINS)
     )
-    val open = openLecture(loadLectures(TIMETABLE), currentTime())
+    val open = lectureToCheck(loadLectures(TIMETABLE), currentTime())
     val model = buildMap<String, Any> {
         put("active", "checkin")
         put("history", checkInHistory(CHECKINS))
