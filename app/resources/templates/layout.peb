@@ -16,10 +16,22 @@
   </main>
 
   <nav class="bottom-nav">
-    <a href="/" class="{{ active == 'home' ? 'active' : '' }}">Home</a>
-    <a href="/checkin" class="{{ active == 'checkin' ? 'active' : '' }}">Check in</a>
-    <a href="/attendance" class="{{ active == 'attendance' ? 'active' : '' }}">Attendance</a>
-    <a href="/web-check-in" class="{{ active == 'webcheckin' ? 'active' : '' }}">Web Check-in</a>
+    <a href="/" class="{{ active == 'home' ? 'active' : '' }}">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/checkin" class="{{ active == 'checkin' ? 'active' : '' }}">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h3v3h-3v-3zm5 0h3v3h-3v-3zm-5 5h3v3h-3v-3zm5 2h3v-2h-3v2z"/></svg>
+      <span>Check in</span>
+    </a>
+    <a href="/attendance" class="{{ active == 'attendance' ? 'active' : '' }}">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6v2h3v18H6V4h3V2zm0 2H8v16h8V4h-1v2H9V4zm-.2 9.6-1.4 1.4 3 3 5-5-1.4-1.4-3.6 3.6-1.6-1.6z"/></svg>
+      <span>Attendance</span>
+    </a>
+    <a href="/web-check-in" class="{{ active == 'webcheckin' ? 'active' : '' }}">
+      <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c1.7 0 3.2 3.6 3.4 8H8.6C8.8 7.6 10.3 4 12 4zM4.3 11h2.5c.1-2.3.7-4.3 1.6-5.7A8 8 0 0 0 4.3 11zm0 2a8 8 0 0 0 4.1 5.7c-.9-1.4-1.5-3.4-1.6-5.7H4.3zm4.3 0h6.8c-.2 4.4-1.7 8-3.4 8s-3.2-3.6-3.4-8zm9.1 0c-.1 2.3-.7 4.3-1.6 5.7A8 8 0 0 0 19.7 13h-2.5zm2.5-2h-2.5c-.1-2.3-.7-4.3-1.6-5.7A8 8 0 0 0 19.7 11z"/></svg>
+      <span>Web Check-in</span>
+    </a>
   </nav>
 </body>
 </html>
