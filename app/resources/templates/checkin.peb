@@ -77,8 +77,9 @@
       const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const found = window.jsQR(frame.data, frame.width, frame.height);
       if (found && found.data) {
-        const fromUrl = String(found.data).match(/[?&]code=([^&\s]+)/i);
-        const value = fromUrl ? decodeURIComponent(fromUrl[1]) : String(found.data).trim();
+        const text = String(found.data).trim();
+        const fromUrl = text.match(/[?&]code=([^&\s]+)/i);
+        const value = fromUrl ? decodeURIComponent(fromUrl[1]) : text;
         stopScan();
         window.location.href = "/checkin?code=" + encodeURIComponent(value);
         return;
@@ -90,8 +91,12 @@
   async function startScan() {
     if (running) { stopScan(); return; }
     errorBox.textContent = "";
+    if (typeof window.jsQR !== "function") {
+      errorBox.textContent = "The scanner did not load. Check your internet connection and reload the page.";
+      return;
+    }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      errorBox.textContent = "This browser cannot open the camera.";
+      errorBox.textContent = "The camera needs http://localhost or https. Open the app on localhost to scan.";
       return;
     }
     try {
