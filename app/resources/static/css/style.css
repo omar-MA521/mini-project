@@ -49,16 +49,60 @@ main {
 }
 
 /* Check-in page */
-.scan-form input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.8rem;
-  margin-bottom: 0.8rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
+.hero {
+  text-align: center;
+  padding: 1.5rem 1rem;
 }
 
+.hero-icon {
+  display: block;
+  margin: 0 auto 0.6rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 1.05rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hero-hint {
+  margin: 0.4rem 0 0;
+}
+
+.hint {
+  margin-top: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.checkin-btn {
+  display: block;
+  width: calc(100% - 2rem);
+  margin: 0 1rem 1rem;
+}
+
+#scanner-wrap {
+  margin: 0 1rem 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: black;
+}
+
+#scanner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scan-error {
+  margin: 0 1rem 1rem;
+  color: #c62828;
+  font-size: 0.9rem;
+}
+
+/* Forms */
+.scan-form input,
 .scan-form select {
   width: 100%;
   box-sizing: border-box;
@@ -70,21 +114,100 @@ main {
   background: white;
 }
 
-.hint {
-  margin-top: 0;
-  color: #555;
-  font-size: 0.9rem;
-}
-
 .scan-btn {
   width: 100%;
   padding: 1rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   background: #6f8fa5;
   color: white;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+}
+
+/* Web check-in */
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.student-name {
+  margin: 0.3rem 0 0;
+  font-weight: bold;
+}
+
+.student-email {
+  margin: 0.1rem 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.session-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.session-row .label {
+  color: #666;
+}
+
+.session-row .value {
+  font-weight: bold;
+  text-align: right;
+}
+
+.session-module {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.fields {
+  margin: 1rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label,
+.field .field-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 0.4rem;
+}
+
+.field select,
+.details-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-row select {
+  flex: 1;
+}
+
+.colon {
+  font-size: 1.2rem;
 }
 
 #result {
@@ -134,7 +257,7 @@ main {
 }
 
 .history-room {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .history-time {
@@ -226,14 +349,17 @@ main {
 .bottom-nav {
   display: flex;
   flex-shrink: 0;
-  padding: 0 20px 6px;
   background: white;
   border-top: 1px solid #ddd;
 }
 
 .bottom-nav a {
   flex: 1;
-  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0;
   text-align: center;
   text-decoration: none;
   color: #333;
@@ -244,4 +370,9 @@ main {
   background: #6f8fa5;
   color: white;
   font-weight: bold;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
 }
