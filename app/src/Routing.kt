@@ -17,7 +17,7 @@ private const val CHECKINS = "data/checkins.csv"
 private const val ROOMS = "data/rooms.csv"
 private const val MODULES = "data/modules.csv"
 
-private const val STUDENT_NAME = "Youssef AbouyouSsef"
+private const val STUDENT_NAME = "Youssef Abouyoussef"
 private const val STUDENT_EMAIL = "vfhz0476@leeds.ac.uk"
 
 private val HOURS = (0..23).map { it.toString().padStart(2, '0') }
