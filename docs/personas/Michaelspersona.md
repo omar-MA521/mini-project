@@ -1,6 +1,6 @@
 Perosna name: Michael
 
-Role in relation to the system: 20 Year old second-year student, uses the UoL app only to check the timetable, check in, and view room locations.
+Role in relation to the system: 20 Year old first-year student, uses the UoL app only to check the timetable, check in, and view room locations.
 Source of information: Interview 
 
 About them:
